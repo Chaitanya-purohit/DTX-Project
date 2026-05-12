@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prototype — Layers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">Layers</a>
+    <div class="nav-links">
+      <a href="concept.html">Concept</a>
+      <a href="prototype.html" style="color:var(--teal)">Prototype</a>
+      <a href="process.html">Process</a>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <p class="page-eyebrow">Interactive</p>
+    <h1 class="page-title">Prototype</h1>
+    <p class="page-sub">A clickable walkthrough of the Layers experience using the Illini Union on the UIUC campus.</p>
+  </div>
+
+  <div class="proto-wrap">
+    <div class="proto-info">
+      <h2>Try the flow</h2>
+      <p>This prototype walks through the core Layers experience: opening the camera, pointing at a building, exploring the history layer, switching to ecology, and bookmarking a moment.</p>
+      <p>The building used is the Illini Union (1941), the historic student center at the heart of UIUC's main quad.</p>
+      <div class="proto-steps">
+        <div class="proto-step"><div class="step-num">1</div><span>Tap "open camera" on the splash screen</span></div>
+        <div class="proto-step"><div class="step-num">2</div><span>Tap the building tag or green pill to open the today layer</span></div>
+        <div class="proto-step"><div class="step-num">3</div><span>Switch to history to see the 1941 building, then ecology for native species</span></div>
+        <div class="proto-step"><div class="step-num">4</div><span>Tap the bookmark button to save the moment</span></div>
+      </div>
+    </div>
+
+    <div class="proto-phone-wrap">
+      <div>
+        <div class="proto-device">
+          <div class="proto-notch"></div>
+
+          <!-- SPLASH -->
+          <div class="proto-screen" id="s-splash">
+            <div class="sbar sbar-dark"><span>9:41</span><span>100%</span></div>
+            <div class="splash-screen">
+              <div class="splash-logo">
+                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1" opacity=".6"/><rect x="3" y="17" width="18" height="4" rx="1" opacity=".3"/></svg>
+              </div>
+              <p class="splash-title">Layers</p>
+              <p class="splash-sub">Point your camera at any building or plant and see what was there before.</p>
+              <button class="splash-btn" onclick="show('s-ar')">open camera</button>
+              <p style="color:rgba(255,255,255,.3);font-size:.65rem">no account needed to start</p>
+            </div>
+          </div>
+
+          <!-- AR CAMERA -->
+          <div class="proto-screen hidden" id="s-ar">
+            <div class="sbar sbar-dark"><span>9:42</span><span>100%</span></div>
+            <div class="ar-screen" style="flex:1;display:flex;flex-direction:column">
+              <div class="ar-viewport history-bg">
+                <div class="ar-c ar-tl"></div><div class="ar-c ar-tr"></div>
+                <div class="ar-c ar-bl"></div><div class="ar-c ar-br"></div>
+                <button class="bk-float" onclick="show('s-bookmark')">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+                  bookmark
+                </button>
+                <div class="building-pill" onclick="show('s-today')">
+                  <span style="display:flex;align-items:center;gap:5px;color:white;font-size:11px;font-weight:500"><span class="dot-pulse"></span>Illini Union</span>
+                  <span>built 1941 · tap to explore layers</span>
+                </div>
+                <button class="open-pill" onclick="show('s-today')">3 layers available · tap to open</button>
+              </div>
+              <div class="layer-bar-proto">
+                <button class="ltab ltab-on" onclick="show('s-today')">today</button>
+                <button class="ltab ltab-off" onclick="show('s-history')">history</button>
+                <button class="ltab ltab-eco" onclick="show('s-eco')">ecology</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TODAY LAYER -->
+          <div class="proto-screen hidden" id="s-today">
+            <div class="sbar sbar-dark"><span>9:43</span><span>100%</span></div>
+            <div class="ar-screen" style="flex:1;display:flex;flex-direction:column">
+              <div class="ar-viewport history-bg">
+                <div class="ar-c ar-tl"></div><div class="ar-c ar-tr"></div>
+                <div class="ar-c ar-bl"></div><div class="ar-c ar-br"></div>
+                <button class="bk-float" onclick="show('s-bookmark')">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+                  bookmark
+                </button>
+                <div class="building-pill" style="cursor:default">
+                  <span style="color:white;font-size:11px;font-weight:500">Illini Union</span>
+                  <span style="color:#5DCAA5">present day · 2024</span>
+                </div>
+              </div>
+              <div class="info-panel-proto">
+                <h3>Illini Union — still standing</h3>
+                <p>The social heart of UIUC. Hosts student org offices, dining, the bookstore, and the original bowling alley on the lower level, unchanged since 1942.</p>
+              </div>
+              <div class="layer-bar-proto">
+                <button class="ltab ltab-on">today</button>
+                <button class="ltab ltab-off" onclick="show('s-history')">history</button>
+                <button class="ltab ltab-eco" onclick="show('s-eco')">ecology</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- HISTORY LAYER -->
+          <div class="proto-screen hidden" id="s-history">
+            <div class="sbar sbar-dark"><span>9:43</span><span>100%</span></div>
+            <div class="ar-screen" style="flex:1;display:flex;flex-direction:column">
+              <div class="ar-viewport history-old">
+                <div class="ar-c ar-tl"></div><div class="ar-c ar-tr"></div>
+                <div class="ar-c ar-bl"></div><div class="ar-c ar-br"></div>
+                <button class="bk-float" onclick="show('s-bookmark')">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+                  bookmark
+                </button>
+                <div class="building-pill" style="cursor:default">
+                  <span style="color:white;font-size:11px;font-weight:500">Wesley United Methodist Church</span>
+                  <span style="color:#5DCAA5">1924 — original construction</span>
+                </div>
+              </div>
+              <div class="slider-section">
+                <p class="year-disp">1924</p>
+                <div class="track"><div class="fill"></div><div class="thumb"></div></div>
+                <div class="year-ends"><span>1900</span><span>1950</span><span>1980</span><span>now</span></div>
+              </div>
+              <div class="info-panel-proto">
+                <h3>Original limestone construction</h3>
+                <p>Designed in collegiate gothic style. The spire was added in 1931 after a congregation fundraising campaign. Limestone quarried from southern Indiana.</p>
+              </div>
+              <div class="layer-bar-proto">
+                <button class="ltab ltab-off" onclick="show('s-today')">today</button>
+                <button class="ltab ltab-on">history</button>
+                <button class="ltab ltab-eco" onclick="show('s-eco')">ecology</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ECOLOGY LAYER -->
+          <div class="proto-screen hidden" id="s-eco">
+            <div class="sbar sbar-dark"><span>9:45</span><span>100%</span></div>
+            <div class="ar-screen" style="flex:1;display:flex;flex-direction:column">
+              <div class="ar-viewport eco-bg">
+                <div class="ar-c ar-tl"></div><div class="ar-c ar-tr"></div>
+                <div class="ar-c ar-bl"></div><div class="ar-c ar-br"></div>
+                <button class="bk-float" onclick="show('s-bookmark')">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+                  bookmark
+                </button>
+                <div class="eco-tag">
+                  <small>ecology layer</small>
+                  <strong>3 native species on this lot</strong>
+                </div>
+                <div class="eco-spot">Sycamore · planted ~1950</div>
+              </div>
+              <div class="info-panel-proto">
+                <h3>American Sycamore (Platanus occidentalis)</h3>
+                <p>Native to Illinois. Thrives along stream corridors. Sycamores were common along the Saline Branch before Champaign's urban development displaced them.</p>
+              </div>
+              <div class="layer-bar-proto">
+                <button class="ltab ltab-off" onclick="show('s-today')">today</button>
+                <button class="ltab ltab-off" onclick="show('s-history')">history</button>
+                <button class="ltab ltab-eco">ecology</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- BOOKMARK -->
+          <div class="proto-screen hidden" id="s-bookmark">
+            <div class="sbar sbar-light"><span style="color:#111">9:46</span><span style="color:#111">100%</span></div>
+            <div class="bk-screen-proto">
+              <div class="bk-hero-proto">
+                <div class="bk-badge-proto">saved</div>
+                <button class="bk-back-btn" onclick="show('s-history')">back</button>
+              </div>
+              <div class="bk-body-proto">
+                <div>
+                  <p class="bk-title-proto">Illini Union</p>
+                  <p class="bk-sub-proto">1941 · history layer · saved today</p>
+                </div>
+                <div class="fact-proto">The Union opened during WWII and was immediately used for war bond drives and soldier send-offs. Its bowling alley opened in 1942.</div>
+                <div class="contested-proto"><strong>contested history</strong> — the Union was segregated until 1944. Black students were barred from the ballroom and dining rooms. Two perspectives available.</div>
+                <div class="bk-actions-proto">
+                  <button class="bk-act bk-act-p">share card</button>
+                  <button class="bk-act bk-act-s" onclick="show('s-splash')">all saved</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proto-home"></div>
+        </div>
+        <div class="screen-label-wrap">
+          <p id="slabel">splash screen — tap to begin</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Layers · Design Thinking · UIUC 2026</p>
+    <div class="footer-links">
+      <a href="concept.html">Concept</a>
+      <a href="prototype.html">Prototype</a>
+      <a href="process.html">Process</a>
+    </div>
+  </footer>
+
+  <script>
+    const labels = {
+      's-splash': 'splash screen — tap to begin',
+      's-ar': 'AR camera view — tap the building',
+      's-today': 'today layer — present day view',
+      's-history': 'history layer — time slider active',
+      's-eco': 'ecology layer — native species',
+      's-bookmark': 'bookmark saved'
+    };
+    function show(id) {
+      document.querySelectorAll('.proto-screen').forEach(s => s.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+      document.getElementById('slabel').textContent = labels[id] || id;
+    }
+  </script>
+
+</body>
+</html>
